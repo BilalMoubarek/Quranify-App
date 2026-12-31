@@ -51,6 +51,10 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
+      - name: Accept Android SDK licenses and install NDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "ndk;30.0.14904198"
       - name: Build Android release APK
         run: flutter build apk --release
       - name: Upload Android APK
