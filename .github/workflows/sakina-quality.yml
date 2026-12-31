@@ -1,0 +1,57 @@
+name: SAKINA quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/sakina-rebrand-design]
+
+permissions:
+  contents: read
+
+jobs:
+  admin-assets:
+    name: Validate admin assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check admin JavaScript syntax
+        run: node --check --input-type=module < web/admin/admin.js
+      - name: Check public config syntax
+        run: node --check web/admin/config.js
+      - name: Ensure no Supabase secret key is committed
+        run: |
+          if grep -R -nE 'sb_secret_[A-Za-z0-9_-]{20,}|service_role[[:space:]]*[:=][[:space:]]*["'"'][^"'"']+' web/admin; then
+            echo "A privileged Supabase key may have been committed."
+            exit 1
+          fi
+      - name: Verify admin assets exist
+        run: |
+          test -s web/admin/index.html
+          test -s web/admin/admin.css
+          test -s web/admin/admin.js
+          test -s web/admin/config.js
+          test -s supabase/setup/sakina_admin.sql
+
+  flutter:
+    name: Flutter analyze, tests and web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test
+      - name: Build web release
+        run: flutter build web --release
+      - name: Confirm admin dashboard is copied into web build
+        run: test -s build/web/admin/index.html
