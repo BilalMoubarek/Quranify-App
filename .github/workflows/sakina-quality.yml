@@ -51,17 +51,8 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
-      - name: Accept Android SDK licenses and install NDK
-        shell: bash
-        run: |
-          yes | flutter doctor --android-licenses
-          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "Android sdkmanager was not found under ANDROID_HOME/cmdline-tools"
-            exit 1
-          fi
-          yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" "ndk;30.0.14904198"
+      - name: Accept Android SDK licenses
+        run: yes | flutter doctor --android-licenses
       - name: Build Android release APK
         run: flutter build apk --release
       - name: Upload Android APK
