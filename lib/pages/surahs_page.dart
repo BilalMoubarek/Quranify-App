@@ -197,31 +197,107 @@ class _SurahsPageState extends State<SurahsPage> {
         },
       );
 
-  // Widget for recently played list
+  // Branded welcome area for the SAKINA home screen.
   Widget recentlyPlayedBlock() => SliverToBoxAdapter(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              " Recently Played",
-              style: GoogleFonts.bodoniModa(fontSize: 25),
-            ),
-            // recently played Surahs
-            SizedBox(height: 120, child: recentlyPlayedList())
-          ],
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF174F42), Color(0xFF286B56), Color(0xFF3B8068)],
+                  ),
+                  borderRadius: BorderRadius.circular(26),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF174F42).withValues(alpha: 0.16),
+                      blurRadius: 22,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: -8,
+                      top: -18,
+                      child: Icon(Icons.spa_rounded, size: 112, color: Colors.white.withValues(alpha: 0.08)),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.auto_awesome_rounded, size: 15, color: const Color(0xFFE2C995)),
+                            const SizedBox(width: 7),
+                            Text(
+                              "YOUR MOMENT OF PEACE",
+                              style: GoogleFonts.manrope(
+                                color: const Color(0xFFE2C995),
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.7,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          "Find your peace.",
+                          style: GoogleFonts.dmSerifDisplay(
+                            color: Colors.white,
+                            fontSize: 29,
+                            height: 1.1,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          "Listen, reflect, and reconnect through the Quran.",
+                          style: GoogleFonts.manrope(
+                            color: Colors.white.withValues(alpha: 0.82),
+                            fontSize: 12,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 17),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.13),
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+                          ),
+                          child: Text(
+                            "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                            textDirection: TextDirection.rtl,
+                            style: GoogleFonts.amiri(color: Colors.white, fontSize: 17),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 25),
+              Text(
+                "Continue listening",
+                style: GoogleFonts.dmSerifDisplay(fontSize: 23, color: Theme.of(context).colorScheme.inversePrimary),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(height: 120, child: recentlyPlayedList()),
+              const SizedBox(height: 17),
+              Text(
+                "Explore the Quran",
+                style: GoogleFonts.dmSerifDisplay(fontSize: 23, color: Theme.of(context).colorScheme.inversePrimary),
+              ),
+            ],
+          ),
         ),
       );
-
-  Widget recentlyPlayedList() => ValueListenableBuilder(
-      valueListenable: pageManager.recentlyPlayedNotifier,
-      builder: (_, recentlyPlayed, __) => recentlyPlayed.isEmpty
-          ? const Center(child: Text("No Surahs played"))
-          : ListView.builder(
-              //shrinkWrap: true,
-              scrollDirection: Axis.horizontal,
-              itemCount: recentlyPlayed.length,
-              itemBuilder: (context, index) => InkWell(
-                  onTap: () => goToSurah(recentlyPlayed[index]),
-                  child: RecentlyPlayedCard(surah: recentlyPlayed[index])),
-            ));
 }
