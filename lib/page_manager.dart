@@ -263,7 +263,6 @@ class PageManager {
 
   void _listenToTotalDuration() {
     _audioHandler.mediaItem.listen((item) {
-      final oldState = progressNotifier.value;
       progressNotifier.value = ProgressBarState(
         current: Duration.zero,
         buffered: Duration.zero,
