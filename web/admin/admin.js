@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.121.0";
 const cfg=window.SAKINA_SUPABASE_CONFIG||{};
 const configured=cfg.url&&cfg.publishableKey&&!cfg.url.includes("YOUR_")&&!cfg.publishableKey.includes("YOUR_");
 const loginView=document.querySelector("#loginView"),dashboard=document.querySelector("#dashboard");
