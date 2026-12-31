@@ -209,10 +209,12 @@ class MyAudioHandler extends BaseAudioHandler {
 
   @override
   Future<void> play() async {
-    unawaited(_player.play());
-    if (isSoundOn) {
-      unawaited(_soundPlayer.play());
-    }
+    // Start both players together and await their startup so playback errors
+    // are propagated to the caller instead of becoming unhandled futures.
+    await Future.wait([
+      _player.play(),
+      if (isSoundOn) _soundPlayer.play(),
+    ]);
   }
 
   @override
