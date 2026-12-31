@@ -51,6 +51,8 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
       - name: Accept Android SDK licenses and install NDK
         run: |
           yes | sdkmanager --licenses
