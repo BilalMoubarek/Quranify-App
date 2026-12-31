@@ -37,6 +37,12 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Accept Android SDK licenses and install NDK
+        run: |
+          yes | flutter doctor --android-licenses
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.14904198"
+
       - name: Show toolchain versions
         run: |
           flutter --version
