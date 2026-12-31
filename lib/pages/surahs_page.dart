@@ -197,6 +197,32 @@ class _SurahsPageState extends State<SurahsPage> {
         },
       );
 
+  // Recently played surahs, kept in sync with the playback history notifier.
+  Widget recentlyPlayedList() => ValueListenableBuilder<List<Surah>>(
+        valueListenable: pageManager.recentlyPlayedNotifier,
+        builder: (context, recentlyPlayed, _) {
+          if (recentlyPlayed.isEmpty) {
+            return Center(
+              child: Text(
+                'Your recently played surahs will appear here.',
+                style: TextStyle(color: Theme.of(context).hintColor),
+              ),
+            );
+          }
+          return ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: recentlyPlayed.length,
+            itemBuilder: (context, index) {
+              final surah = recentlyPlayed[index];
+              return GestureDetector(
+                onTap: () => goToSurah(surah),
+                child: RecentlyPlayedCard(surah: surah),
+              );
+            },
+          );
+        },
+      );
+
   // Branded welcome area for the SAKINA home screen.
   Widget recentlyPlayedBlock() => SliverToBoxAdapter(
         child: Padding(
