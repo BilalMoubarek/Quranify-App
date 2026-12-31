@@ -38,3 +38,12 @@ flutter test
 ## License
 
 MIT License.
+
+## Admin dashboard
+
+The SAKINA admin dashboard is included at `/admin/` in the web build.
+
+- Setup guide: [web/admin/README.md](web/admin/README.md)
+- Database schema and Row Level Security: [supabase/setup/sakina_admin.sql](supabase/setup/sakina_admin.sql)
+- Admin uses Supabase Auth and a trusted `app_metadata.role = admin` claim.
+- A dedicated SAKINA Supabase project and its public URL/publishable key still need to be configured before the dashboard can sign in. Do not reuse the unrelated FTVision project.
