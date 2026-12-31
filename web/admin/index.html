@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c4b">
+<title>SAKINA | لوحة الإدارة</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css">
+<script src="./config.js"></script>
+</head>
+<body>
+<div id="loginView" class="login-shell">
+  <section class="login-card">
+    <div class="brand-mark"><img src="../brand/sakina-mark.svg" alt="SAKINA"></div>
+    <div class="eyebrow">مساحة خاصة وآمنة</div>
+    <h1>مرحباً بعودتك</h1>
+    <p class="muted">سجّل الدخول لإدارة محتوى SAKINA.</p>
+    <form id="loginForm" class="stack">
+      <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+      <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••••"></label>
+      <button class="btn primary" type="submit">تسجيل الدخول <span>←</span></button>
+    </form>
+    <p id="loginMessage" class="message" role="status"></p>
+    <div class="login-foot">SAKINA · FIND YOUR PEACE</div>
+  </section>
+</div>
+
+<div id="dashboard" class="app hidden">
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="../brand/sakina-mark.svg" alt=""><span><b>SAKINA</b><small>ADMIN STUDIO</small></span></a>
+    <div class="side-label">مساحة العمل</div>
+    <button class="nav-item active" data-page="overview"><span>◫</span> نظرة عامة</button>
+    <button class="nav-item" data-page="reciters"><span>♬</span> القرّاء</button>
+    <button class="nav-item" data-page="tracks"><span>♫</span> التلاوات الصوتية</button>
+    <button class="nav-item" data-page="settings"><span>⚙</span> إعدادات الموقع</button>
+    <div class="sidebar-bottom">
+      <div class="admin-chip"><span class="avatar">S</span><span><b id="adminEmail">Admin</b><small>مدير النظام</small></span></div>
+      <button id="signOut" class="nav-item signout"><span>↪</span> تسجيل الخروج</button>
+      <a class="site-link" href="../" target="_blank" rel="noreferrer">فتح تطبيق SAKINA ↗</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SAKINA CONTROL CENTER</div><h1 id="pageTitle">نظرة عامة</h1></div>
+      <div class="top-actions"><span class="live-dot">متصل</span><span class="date" id="today"></span></div>
+    </header>
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section class="page" id="page-overview">
+      <div class="welcome">
+        <div><span class="welcome-kicker">بسم الله الرحمن الرحيم</span><h2>كل شيء يبدأ بالسكينة.</h2><p>إدارة هادئة وواضحة لمحتوى وتجربة SAKINA.</p></div>
+        <img src="../brand/sakina-mark.svg" alt="">
+      </div>
+      <div class="stats">
+        <article class="stat"><span>إجمالي القرّاء</span><strong id="reciterCount">—</strong><small>في مكتبة SAKINA</small></article>
+        <article class="stat"><span>التلاوات الصوتية</span><strong id="trackCount">—</strong><small>كل الملفات المسجلة</small></article>
+        <article class="stat"><span>التلاوات المنشورة</span><strong id="publishedCount">—</strong><small>متاحة للمستمعين</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>آخر التلاوات المضافة</h3><p>أحدث المحتوى في مكتبتك الصوتية</p></div><button class="btn ghost" data-go="tracks">إدارة التلاوات ←</button></div>
+        <div id="recentTracks" class="table-wrap"><div class="empty">جارٍ تحميل البيانات...</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>سجل النشاط</h3><p>آخر العمليات الإدارية</p></div></div>
+        <div id="auditList" class="audit-list"><div class="empty">لا توجد عمليات بعد.</div></div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-reciters">
+      <div class="section-intro"><div><h2>القرّاء</h2><p>أضف القرّاء ونظّم ظهورهم داخل التطبيق.</p></div></div>
+      <div class="panel form-panel">
+        <div class="panel-head"><div><h3 id="reciterFormTitle">إضافة قارئ جديد</h3><p>الاسم والوصف ورابط الصورة.</p></div></div>
+        <form id="reciterForm" class="form-grid">
+          <input type="hidden" id="reciterId">
+          <label>اسم القارئ<input id="reciterName" required maxlength="100" placeholder="مثال: مشاري العفاسي"></label>
+          <label>المعرّف (Slug)<input id="reciterSlug" required maxlength="100" placeholder="mishary-alafasy"></label>
+          <label class="wide">نبذة قصيرة<textarea id="reciterBio" rows="2" placeholder="نبذة تعريفية..."></textarea></label>
+          <label class="wide">رابط الصورة (اختياري)<input id="reciterImage" type="url" placeholder="https://..."></label>
+          <label>ترتيب الظهور<input id="reciterOrder" type="number" value="0"></label>
+          <label class="check"><input id="reciterActive" type="checkbox" checked> منشور للعموم</label>
+          <div class="form-actions wide"><button class="btn primary" type="submit">حفظ القارئ</button><button class="btn ghost hidden" id="cancelReciter" type="button">إلغاء التعديل</button></div>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>قائمة القرّاء</h3><p>تعديل أو إخفاء أو حذف القارئ.</p></div><input class="search" id="reciterSearch" placeholder="ابحث عن قارئ..."></div><div id="reciterTable" class="table-wrap"><div class="empty">جارٍ التحميل...</div></div></div>
+    </section>
+
+    <section class="page hidden" id="page-tracks">
+      <div class="section-intro"><div><h2>التلاوات الصوتية</h2><p>ارفع ملفات القرآن واربط كل تلاوة بالقارئ والسورة الصحيحة.</p></div></div>
+      <div class="panel form-panel">
+        <div class="panel-head"><div><h3>إضافة تلاوة جديدة</h3><p>الملفات تُرفع إلى مساحة SAKINA الصوتية.</p></div></div>
+        <form id="trackForm" class="form-grid">
+          <label>عنوان التلاوة<input id="trackTitle" required placeholder="سورة البقرة"></label>
+          <label>رقم السورة<input id="trackSurah" type="number" min="1" max="114" required placeholder="2"></label>
+          <label>القارئ<select id="trackReciter"><option value="">بدون تحديد</option></select></label>
+          <label>مدة التلاوة بالثواني<input id="trackDuration" type="number" min="0" placeholder="اختياري"></label>
+          <label class="wide">ملف الصوت<input id="trackFile" type="file" accept="audio/*" required><small class="hint">الحد الأقصى 500MB. الصيغ المدعومة حسب إعدادات التخزين.</small></label>
+          <label>ترتيب الظهور<input id="trackOrder" type="number" value="0"></label>
+          <label class="check"><input id="trackActive" type="checkbox" checked> نشر التلاوة مباشرة</label>
+          <div class="form-actions wide"><button class="btn primary" id="uploadTrack" type="submit">رفع وحفظ التلاوة</button></div>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>مكتبة الصوتيات</h3><p>جميع الملفات المسجلة.</p></div><input class="search" id="trackSearch" placeholder="ابحث عن تلاوة..."></div><div id="trackTable" class="table-wrap"><div class="empty">جارٍ التحميل...</div></div></div>
+    </section>
+
+    <section class="page hidden" id="page-settings">
+      <div class="section-intro"><div><h2>إعدادات الموقع</h2><p>إعدادات عامة قابلة للنشر في تطبيق SAKINA.</p></div></div>
+      <div class="panel form-panel">
+        <div class="panel-head"><div><h3>هوية الصفحة الرئيسية</h3><p>هذه القيم تُحفظ في قاعدة البيانات؛ يلزم ربط التطبيق بها حتى تظهر فيه.</p></div></div>
+        <form id="settingsForm" class="form-grid">
+          <label>الشعار النصي<input id="settingTagline" maxlength="120" value="Find Your Peace."></label>
+          <label>رسالة الترحيب<input id="settingWelcome" maxlength="160" value="استمع، تأمل، وعد إلى السكينة."></label>
+          <label class="check"><input id="settingPublic" type="checkbox" checked> إتاحة الإعدادات العامة للتطبيق</label>
+          <div class="form-actions wide"><button class="btn primary" type="submit">حفظ الإعدادات</button></div>
+        </form>
+      </div>
+      <div class="panel security-note"><h3>الحماية والصلاحيات</h3><p>تسجيل الدخول وحده لا يمنح صلاحية الإدارة. يجب أن تكون قيمة <code>app_metadata.role</code> مساوية لـ <code>admin</code>، وتُفرض الصلاحيات مرة أخرى من قاعدة البيانات عبر RLS.</p></div>
+    </section>
+    <footer>SAKINA ADMIN STUDIO <span>·</span> BUILT FOR PEACEFUL LISTENING</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./admin.js"></script>
+</body></html>

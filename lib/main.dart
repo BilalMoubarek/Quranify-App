@@ -180,7 +180,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   ),
                   appBar: pageIndex == 2
                       ? AppBar(
-                          title: const Text("S E T T I N G S"),
+                          title: const Text("SAKINA  ·  SETTINGS", style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 1.1, fontSize: 15)),
                         )
                       : isChooseMode
                           ? chooseModeAppBar()
@@ -251,8 +251,20 @@ class _MyHomePageState extends State<MyHomePage> {
                 },
               )
             : (pageIndex == 0
-                ? const Text("F A V O R I T E S")
-                : const Icon(Icons.home_outlined)),
+                ? const Text("SAVED", style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 1.5, fontSize: 14))
+                : Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.secondary,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(Icons.spa_rounded, color: Theme.of(context).colorScheme.primary, size: 21),
+                    ),
+                    const SizedBox(width: 10),
+                    const Text("SAKINA", style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 2.2, fontSize: 17)),
+                  ])),
         actions: [
           // S E A R C H    I C O N
           IconButton(

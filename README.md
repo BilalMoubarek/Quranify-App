@@ -1,65 +1,49 @@
-# 📖 Quranify – Listen to the Quran Your Way
+# SAKINA — Find Your Peace
 
-**Quranify** is a beautifully minimalist app designed for listening to the Quran — completely free and ad-free. Enhance your spiritual experience with customizable nature sounds in the background.
+**SAKINA** is a calm, beautifully designed Quran listening experience. Discover recitations from respected reciters, build a personal listening routine, and pair your listening with gentle nature ambience.
 
----
+## Experience
 
-## ✨ Features
+- Listen to Quran recitations from a selection of reciters.
+- Add gentle nature sounds such as rain, birds, and fire ambience.
+- Balance Quran and ambience volumes independently.
+- Build personal playlists and save favorite Surahs.
+- Return to recently played Surahs.
+- Choose a light or dark appearance.
+- Enjoy an ad-free experience.
 
-- 🎧 **Listen to the Quran**: Enjoy recitations from a variety of renowned Qaris.
-- 🎙️ **Multiple Reciters**: Choose from many beautiful and diverse voices.
-- 🔊 **Background Nature Sounds**: Add relaxing ambient sounds like:
-  - Rain 🌧️
-  - Birds 🐦
-  - Fire 🔥
-  - And more...
-- 🎚️ **Custom Volume Control**: Independently control the volume of the Quran and the nature sounds.
-- 📂 **Playlist Support**: Add Surahs to your personal playlist.
-- ⭐ **Favorites**: Mark your favorite Surahs for quick access.
-- 🌙 **Dark & Light Mode**: Switch between a clean light theme or a soothing dark mode.
-- 🆓 **Completely Free**: No ads, no subscriptions — just the Quran.
+## Brand direction
 
----
+- **Name:** SAKINA
+- **Tagline:** Find Your Peace.
+- **Visual identity:** deep botanical green, warm ivory, and subtle champagne gold.
+- **Interface:** calm surfaces, generous spacing, rounded cards, and a responsive layout.
 
-## 📱 Screenshots
+## Platforms
 
-![quranify_monochrome](https://github.com/user-attachments/assets/552d6a28-d848-4385-85f9-bb02eb3d6523)
+Built with Flutter for Android, iOS, and Web.
 
+## Technology
 
+Flutter · Dart · just_audio · audio_service · Provider
 
+## Development
 
+```bash
+flutter pub get
+flutter analyze
+flutter test
+```
 
----
+## License
 
-## 🚀 Coming Soon
-Available for:
+MIT License.
 
-✅ Android (via Google Play) [Download](https://play.google.com/store/apps/details?id=com.alaksoftware.quranify2&pcampaignid=web_share)
+## Admin dashboard
 
-⏳ iOS (in development)
+The SAKINA admin dashboard is included at `/admin/` in the web build.
 
----
-
-## 🔧 Tech Stack
-Flutter (Cross-platform)
-
-Offline-capable audio engine (no tracking or data collection)
-
-Simple and responsive UI
-
---- 
-
-## 📜 License
-MIT License — open for use, sharing, and contributions.
-
---- 
-
-## ☕ Support
-Love the app? Consider supporting on [Ko-fi](https://ko-fi.com/alaksoftware) or sharing with others.
-
----
-
-## 🙏 Thank you
-May Quranify bring peace and benefit to your daily routine.
-Jazakum Allahu Khayran.
-
+- Setup guide: [web/admin/README.md](web/admin/README.md)
+- Database schema and Row Level Security: [supabase/setup/sakina_admin.sql](supabase/setup/sakina_admin.sql)
+- Admin uses Supabase Auth and a trusted `app_metadata.role = admin` claim.
+- A dedicated SAKINA Supabase project and its public URL/publishable key still need to be configured before the dashboard can sign in. Do not reuse the unrelated FTVision project.
