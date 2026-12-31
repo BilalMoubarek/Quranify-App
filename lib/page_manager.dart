@@ -204,7 +204,7 @@ class PageManager {
   }
 
   Future<void> setSoundVolume(double volume) async {
-    final safeVolume = volume.clamp(0.0, 1.0);
+    final safeVolume = volume.clamp(0.0, 1.0).toDouble();
     soundVolume.value = safeVolume;
     await _audioHandler.customAction(
       'setSoundVolume',
