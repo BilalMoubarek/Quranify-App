@@ -1,30 +1,25 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import "package:quran_fi/main.dart";
+import 'package:quran_fi/models/surah.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Surah.fromJson', () {
+    test('parses the surah id and names', () {
+      final surah = Surah.fromJson({
+        'id': 1,
+        'name_simple': 'Al-Fatihah',
+        'name_arabic': 'الفاتحة',
+      });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(surah.id, 1);
+      expect(surah.title, 'Al-Fatihah');
+      expect(surah.arabicTitle, 'الفاتحة');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('rejects invalid or incomplete data', () {
+      expect(
+        () => Surah.fromJson({'id': '1', 'name_simple': 'Al-Fatihah'}),
+        throwsFormatException,
+      );
+    });
   });
 }
